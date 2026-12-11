@@ -91,11 +91,30 @@ function App(){
     e.preventDefault()
     if(!supabase){setAuthMsg('Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Vercel, then redeploy.');return}
     const cleanEmail=email.trim().toLowerCase()
-    if(authMode!=='reset' && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)){setAuthMsg('Enter a valid email address.');return}
-    if(authMode==='forgot' && !cleanEmail){setAuthMsg('Enter your account email first.');return}
-    if((authMode==='login'||authMode==='register'||authMode==='reset') && password.length<8){setAuthMsg('Use a password with at least 8 characters.');return}
-    if((authMode==='register'||authMode==='reset') && password!==confirmPassword){setAuthMsg('The passwords do not match.');return}
-    setBusy(true);setAuthMsg('')
+    
+if (authMode !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+  setAuthMsg('Enter a valid email address.');
+  return;
+}
+
+if (authMode === 'forgot' && !cleanEmail) {
+  setAuthMsg('Enter your account email first.');
+  return;
+}
+
+if ((authMode === 'login' || authMode === 'register' || authMode === 'reset') && password.length < 8) {
+  setAuthMsg('Use a password with at least 8 characters.');
+  return;
+}
+
+if ((authMode === 'register' || authMode === 'reset') && password !== confirmPassword) {
+  setAuthMsg('The passwords do not match.');
+  return;
+}
+
+setBusy(true);
+setAuthMsg('');
+
     try{
       let result
       if(authMode==='login'){
