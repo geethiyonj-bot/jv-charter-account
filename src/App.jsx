@@ -122,11 +122,23 @@ setAuthMsg('');
         if(result.error) throw result.error
         setAuthMsg('Signed in successfully.')
       }else if(authMode==='register'){
-        result=await supabase.auth.signUp({email:cleanEmail,password,options:{emailRedirectTo:window.location.origin}})
-        if(result.error) throw result.error
-        if(result.data?.session){setAuthMsg('Account created and signed in.');}
-        else{setAuthMsg('Account created. Check your email to verify your address, then sign in.');setAuthMode('login');setPassword('');setConfirmPassword('');}
-      }else if(authMode==='forgot'){
+  result=await supabase.auth.signUp({
+    email:cleanEmail,
+    password,
+    options:{
+      emailRedirectTo:`${window.location.origin}/`
+    }
+  })
+  if(result.error) throw result.error
+  if(result.data?.session){
+    setAuthMsg('Account created and signed in.')
+  }else{
+    setAuthMsg('Account created. Check your email to verify your address, then sign in.')
+    setAuthMode('login')
+    setPassword('')
+    setConfirmPassword('')
+  }
+}else if(authMode==='forgot'){
         result=await supabase.auth.resetPasswordForEmail(cleanEmail,{redirectTo:window.location.origin})
         if(result.error) throw result.error
         setAuthMsg('If an account exists for that address, a password reset email has been sent.')
